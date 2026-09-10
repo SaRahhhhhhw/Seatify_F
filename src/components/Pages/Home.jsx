@@ -76,7 +76,7 @@ function Home() {
               <Button variant="primary" icon={<Ticket size={18} />}>Book Now</Button>
             </Link>
             <Button variant="secondary" icon={<Play size={18} />}>Watch Trailer</Button>
-          </div>
+            </div>
 
           <div className="slider-indicators">
             {featured.map((item, index) => (
@@ -94,7 +94,7 @@ function Home() {
       <section className="now-showing-section">
         <div className="section-header">
           <h2>Now Showing</h2>
-          <Link to="/movies" className="see-all">
+          <Link to="/movies?status=now_showing" className="see-all">
             See all <ArrowRight size={16} />
           </Link>
         </div>
@@ -109,6 +109,9 @@ function Home() {
         <section className="coming-soon-section">
           <div className="section-header">
             <h2>Coming Soon</h2>
+            <Link to="/movies?status=coming_soon" className="see-all">
+              See all <ArrowRight size={16} />
+            </Link>
           </div>
           <div className="coming-soon-grid">
             {comingSoon.slice(0, 4).map((movie) => (

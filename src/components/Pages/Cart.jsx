@@ -11,7 +11,10 @@ function Cart() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const grandTotal = items.reduce((sum, item) => sum + item.total, 0);
+  const grandTotal = items.reduce((sum, item) => {
+    const itemTotal = Number(item.total || item.totalPrice || item.price || 0);
+    return sum + itemTotal;
+  }, 0);
 
   async function handleCheckout() {
     setSubmitting(true);
@@ -53,19 +56,23 @@ function Cart() {
       {error && <p className="form-error">{error}</p>}
 
       <div className="admin-list" style={{ marginBottom: '2rem' }}>
-        {items.map((item) => (
-          <div className="admin-list-row" key={item.cartId}>
-            <span>
-              {item.movieTitle} — {item.showDate} · {item.showTime} · {item.screen} — Seats: {item.seats.join(', ')}
-            </span>
-            <span>
-              ${item.total.toFixed(2)}
-              <button className="icon-btn" style={{ marginLeft: '0.8rem' }} onClick={() => removeItem(item.cartId)} aria-label="Remove">
-                <Trash2 size={16} />
-              </button>
-            </span>
-          </div>
-        ))}
+        {items.map((item) => {
+          const itemPrice = Number(item.total || item.totalPrice || item.price || 0);
+
+          return (
+            <div className="admin-list-row" key={item.cartId}>
+              <span>
+                {item.movieTitle} — {item.showDate} · {item.showTime} · {item.screen} — Seats: {Array.isArray(item.seats) ? item.seats.join(', ') : ''}
+              </span>
+              <span>
+                ${itemPrice.toFixed(2)}
+                <button className="icon-btn" style={{ marginLeft: '0.8rem' }} onClick={() => removeItem(item.cartId)} aria-label="Remove">
+                  <Trash2 size={16} />
+                </button>
+              </span>
+            </div>
+          );
+        })}
       </div>
 
       <div className="booking-summary" style={{ maxWidth: '360px', marginLeft: 'auto' }}>

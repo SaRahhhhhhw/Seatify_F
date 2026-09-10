@@ -1,12 +1,14 @@
 import { useNavigate } from 'react-router-dom';
-import { Ticket } from 'lucide-react';
+import { Ticket, Bell } from 'lucide-react';
 import { CardRating } from './Badge';
 import Button from './Button';
 import { formatDuration } from '../../utils/format';
 
 function MovieCard({ movie }) {
   const navigate = useNavigate();
-  const { id, title, poster, rating, genre, duration } = movie;
+  const { id, title, poster, rating, genre, duration, status } = movie;
+
+  const isComingSoon = status === 'coming_soon';
 
   return (
     <div className="movie-card" onClick={() => navigate(`/movie/${id}`)}>
@@ -18,17 +20,29 @@ function MovieCard({ movie }) {
         )}
         {rating > 0 && <CardRating rating={rating} />}
         <div className="card-book-btn">
-          <Button
-            variant="primary"
-            fullWidth
-            icon={<Ticket size={16} />}
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(`/book/${id}`);
-            }}
-          >
-            Book Now
-          </Button>
+          {isComingSoon ? (
+            <Button
+              variant="primary"
+              fullWidth
+              disabled
+              icon={<Bell size={16} />}
+              onClick={(e) => e.stopPropagation()}
+            >
+              Notify Me
+            </Button>
+          ) : (
+            <Button
+              variant="primary"
+              fullWidth
+              icon={<Ticket size={16} />}
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(`/book/${id}`);
+              }}
+            >
+              Book Now
+            </Button>
+          )}
         </div>
       </div>
       <div className="card-info">

@@ -12,14 +12,15 @@ function Movies() {
 
   const [searchParams] = useSearchParams();
   const searchParam = searchParams.get('search') || '';
+  const statusParam = searchParams.get('status') || 'all';
 
   useEffect(() => {
     setLoading(true);
-    getMovies()
+    getMovies({ status: statusParam })
       .then(setMovies)
       .catch(() => setError('Could not load movies. Is the API running?'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [statusParam]);
 
   if (loading) return <Loading />;
   if (error) return <div className="page-container"><p className="form-error">{error}</p></div>;
@@ -41,11 +42,16 @@ function Movies() {
     return <NotFound />;
   }
 
+  const getPageTitle = () => {
+    if (searchParam) return `Search Results for "${searchParam}"`;
+    if (statusParam === 'now_showing') return 'Now Showing';
+    if (statusParam === 'coming_soon') return 'Coming Soon';
+    return 'All Movies';
+  };
+
   return (
     <div className="page-container">
-      <h1 className="page-title">
-        {searchParam ? `Search Results for "${searchParam}"` : 'All Movies'}
-      </h1>
+      <h1 className="page-title">{getPageTitle()}</h1>
 
       <div className="movies-grid">
         {filteredMovies.map((movie) => (

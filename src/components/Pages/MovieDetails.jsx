@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Ticket, Play } from 'lucide-react';
+import { Ticket, Play, Bell } from 'lucide-react';
 import { NowShowingBadge, RatingBadge } from '../UI/Badge';
 import GenreLabel from '../UI/GenreLabel';
 import Button from '../UI/Button';
@@ -26,6 +26,7 @@ function MovieDetails() {
   if (error || !movie) return <NotFound />;
 
   const bgImage = movie.backdrop || movie.poster;
+  const isComingSoon = movie.status === 'coming_soon';
 
   return (
     <section
@@ -49,7 +50,11 @@ function MovieDetails() {
         {movie.description && <p className="hero-desc">{movie.description}</p>}
 
         <div className="hero-actions">
-          {movie.status === 'now_showing' && (
+          {isComingSoon ? (
+            <Button variant="primary" disabled icon={<Bell size={18} />}>
+              Notify Me
+            </Button>
+          ) : (
             <Link to={`/book/${movie.id}`}>
               <Button variant="primary" icon={<Ticket size={18} />}>Book Now</Button>
             </Link>

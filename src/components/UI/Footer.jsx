@@ -35,8 +35,6 @@ function Footer() {
           <ul>
             <li><Link to="/">Home</Link></li>
             <li><Link to="/movies">Movies</Link></li>
-            <li><Link to="/cinemas">Cinemas</Link></li>
-            <li><Link to="/coming-soon">Coming Soon</Link></li>
             <li><Link to="/my-bookings">My Bookings</Link></li>
           </ul>
         </div>
